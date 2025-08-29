@@ -1,57 +1,39 @@
 // Header.jsx
-import { useContext } from "react";
 import { NavLink } from "react-router-dom";
-import Context from "../../context/Context"; // Ensure this path is correct
 
 function Header() {
-  const {user}= useContext(Context);
-
   const linkStyle = {
     textDecoration: "none",
-    fontWeight: "600",
-    padding: "12px 20px",
-    borderRadius: "12px",
-    transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
-    position: "relative",
-    overflow: "hidden",
+    fontWeight: "500",
+    padding: "8px 16px",
+    borderRadius: "6px",
+    transition: "all 0.2s ease",
     fontSize: "0.95rem",
-    letterSpacing: "0.025em"
+    color: "#4b5563"
   };
 
   const getActiveStyle = (isActive) => ({
     ...linkStyle,
-    color: isActive ? "#ffffff" : "#1e293b",
-    background: isActive 
-      ? "linear-gradient(135deg, #667eea 0%, #764ba2 100%)" 
-      : "rgba(255, 255, 255, 0.1)",
-    backdropFilter: "blur(10px)",
-    border: isActive 
-      ? "1px solid rgba(255, 255, 255, 0.2)" 
-      : "1px solid rgba(255, 255, 255, 0.1)",
-    boxShadow: isActive 
-      ? "0 8px 32px rgba(102, 126, 234, 0.3)" 
-      : "0 4px 16px rgba(0, 0, 0, 0.1)",
-    transform: isActive ? "translateY(-2px)" : "translateY(0)"
+    color: isActive ? "#3b82f6" : "#4b5563",
+    background: isActive ? "#eff6ff" : "transparent",
+    fontWeight: isActive ? "600" : "500"
   });
 
   return (
     <header
       style={{
         display: "flex",
-        width: "95%",
+        width: "100%",
         justifyContent: "space-between",
         alignItems: "center",
-        padding: "16px 40px",
-        background: "rgba(255, 255, 255, 0.95)",
-        backdropFilter: "blur(20px)",
-        boxShadow: "0 8px 32px rgba(0, 0, 0, 0.1)",
-        borderRadius: "20px",
-        margin: "20px auto",
+        padding: "20px 40px",
+        background: "#ffffff",
+        borderBottom: "1px solid #e5e7eb",
         position: "sticky",
-        top: "20px",
+        top: "0",
         zIndex: 1000,
-        border: "1px solid rgba(255, 255, 255, 0.2)",
-        maxWidth: "1400px"
+        maxWidth: "1400px",
+        margin: "0 auto"
       }}
     >
       {/* Logo */}
@@ -61,43 +43,35 @@ function Header() {
         gap: "12px"
       }}>
         <div style={{
-          width: "40px",
-          height: "40px",
-          background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-          borderRadius: "12px",
+          width: "32px",
+          height: "32px",
+          background: "#3b82f6",
+          borderRadius: "6px",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          fontSize: "1.5rem",
+          fontSize: "1.2rem",
           color: "white",
           fontWeight: "bold"
         }}>
-          🚀
+          LS
         </div>
         <h1
           style={{
-            fontSize: "1.8rem",
-            fontWeight: "800",
-            background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            backgroundClip: "text",
-            margin: 0,
-            letterSpacing: "-0.02em"
+            fontSize: "1.5rem",
+            fontWeight: "700",
+            color: "#1a1a1a",
+            margin: 0
           }}
         >
-          MyApp
+          Lucky Singh
         </h1>
       </div>
 
       {/* Main Navigation */}
-      <nav style={{ 
-        display: "flex", 
-        gap: "8px",
-        background: "rgba(255, 255, 255, 0.5)",
-        padding: "8px",
-        borderRadius: "16px",
-        border: "1px solid rgba(255, 255, 255, 0.2)"
+      <nav style={{
+        display: "flex",
+        gap: "8px"
       }}>
         <NavLink to="/" style={({ isActive }) => getActiveStyle(isActive)}>
           Home
@@ -106,60 +80,28 @@ function Header() {
           About
         </NavLink>
         <NavLink to="/contact" style={({ isActive }) => getActiveStyle(isActive)}>
-          Contact
+          Services
         </NavLink>
         <NavLink to="/github" style={({ isActive }) => getActiveStyle(isActive)}>
-          Github
-        </NavLink>
-        <NavLink to="/hello" style={({ isActive }) => getActiveStyle(isActive)}>
-          Github{user? user.login:"hello"}
+          Portfolio
         </NavLink>
       </nav>
-      
 
-      {/* Auth Buttons */}
-      <div style={{ 
-        display: "flex", 
-        gap: "12px"
-      }}>
-        <NavLink 
-          to="/login" 
-          style={{
-            ...linkStyle,
-            color: "#667eea",
-            background: "rgba(102, 126, 234, 0.1)",
-            border: "1px solid rgba(102, 126, 234, 0.2)"
-          }}
-          onMouseEnter={(e) => {
-            e.target.style.background = "rgba(102, 126, 234, 0.15)";
-            e.target.style.transform = "translateY(-2px)";
-          }}
-          onMouseLeave={(e) => {
-            e.target.style.background = "rgba(102, 126, 234, 0.1)";
-            e.target.style.transform = "translateY(0)";
-          }}
-        >
-          Login
-        </NavLink>
-        <NavLink 
-          to="/register" 
+      {/* Contact Button */}
+      <div>
+        <NavLink
+          to="/contact"
           style={{
             ...linkStyle,
             color: "white",
-            background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-            border: "1px solid rgba(255, 255, 255, 0.2)",
-            boxShadow: "0 4px 16px rgba(102, 126, 234, 0.3)"
+            background: "#3b82f6",
+            fontWeight: "600",
+            padding: "10px 20px"
           }}
-          onMouseEnter={(e) => {
-            e.target.style.transform = "translateY(-2px)";
-            e.target.style.boxShadow = "0 8px 25px rgba(102, 126, 234, 0.4)";
-          }}
-          onMouseLeave={(e) => {
-            e.target.style.transform = "translateY(0)";
-            e.target.style.boxShadow = "0 4px 16px rgba(102, 126, 234, 0.3)";
-          }}
+          onMouseEnter={(e) => e.target.style.background = "#2563eb"}
+          onMouseLeave={(e) => e.target.style.background = "#3b82f6"}
         >
-          Register
+          Get In Touch
         </NavLink>
       </div>
     </header>

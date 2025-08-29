@@ -12,7 +12,7 @@ import Contact from './Componets/contact/Contact'
 import User from './Componets/user/User'
 import Github from './Componets/github/Github'
 import Login from './Componets/login/Login'
-import UserContext from './context/UserContext'
+import Form from './Componets/form/Form'  
 
 
 // they both will do the same thing, but the first one is more readable and maintainable
@@ -44,6 +44,7 @@ const route = createBrowserRouter(
       <Route path="user/:id" element={<User />} />
       <Route path="github" element={<Github />} />
       <Route path="login" element={<Login />} />
+      <Route path="form" element={<Form />} />
     </Route>
   )
 )

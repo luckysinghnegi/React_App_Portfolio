@@ -4,84 +4,50 @@ function Home() {
     return (
         <div style={{
             minHeight: '100vh',
-            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            background: '#ffffff',
             display: 'flex',
-            flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '20px',
-            position: 'relative',
-            overflow: 'hidden',
-            width: '100%'
+            padding: '20px'
         }}>
-            {/* Animated background elements */}
             <div style={{
-                position: 'absolute',
-                top: '10%',
-                left: '10%',
-                width: '200px',
-                height: '200px',
-                background: 'rgba(255, 255, 255, 0.1)',
-                borderRadius: '50%',
-                animation: 'float 6s ease-in-out infinite',
-                zIndex: 1
-            }}></div>
-            <div style={{
-                position: 'absolute',
-                bottom: '20%',
-                right: '15%',
-                width: '150px',
-                height: '150px',
-                background: 'rgba(255, 255, 255, 0.08)',
-                borderRadius: '50%',
-                animation: 'float 8s ease-in-out infinite reverse',
-                zIndex: 1
-            }}></div>
-
-            {/* Main content */}
-            <div style={{
-                textAlign: 'center',
-                zIndex: 2,
-                maxWidth: '1200px',
-                width: '100%'
+                maxWidth: '1000px',
+                width: '100%',
+                textAlign: 'center'
             }}>
-                {/* Hero section */}
+                {/* Hero Section */}
                 <div style={{
-                    background: 'rgba(255, 255, 255, 0.1)',
-                    backdropFilter: 'blur(20px)',
-                    borderRadius: '24px',
-                    padding: '60px 40px',
-                    marginBottom: '40px',
-                    border: '1px solid rgba(255, 255, 255, 0.2)',
-                    boxShadow: '0 25px 50px rgba(0, 0, 0, 0.15)',
-                    transform: 'translateY(0)',
-                    transition: 'transform 0.3s ease',
-                    cursor: 'pointer'
-                }}
-                onMouseEnter={(e) => e.target.style.transform = 'translateY(-10px)'}
-                onMouseLeave={(e) => e.target.style.transform = 'translateY(0)'}>
-                    
+                    marginBottom: '60px'
+                }}>
                     <h1 style={{
                         fontSize: 'clamp(2.5rem, 5vw, 4rem)',
-                        fontWeight: '800',
-                        color: '#ffffff',
+                        fontWeight: '700',
+                        color: '#1a1a1a',
                         marginBottom: '20px',
-                        textShadow: '0 4px 8px rgba(0, 0, 0, 0.3)',
-                        letterSpacing: '-0.02em'
+                        lineHeight: '1.2'
                     }}>
-                        Welcome to the Future
+                        Hi, I'm <span style={{ color: '#3b82f6' }}>Lucky Singh</span>
                     </h1>
-                    
-                    <p style={{
-                        fontSize: 'clamp(1.1rem, 2.5vw, 1.4rem)',
-                        color: 'rgba(255, 255, 255, 0.9)',
-                        lineHeight: '1.6',
+
+                    <h2 style={{
+                        fontSize: 'clamp(1.5rem, 3vw, 2rem)',
+                        fontWeight: '400',
+                        color: '#6b7280',
                         marginBottom: '30px',
-                        maxWidth: '600px',
-                        margin: '0 auto 30px auto'
+                        lineHeight: '1.4'
                     }}>
-                        Experience the next generation of web development with our cutting-edge React application. 
-                        Built with modern technologies and beautiful design principles.
+                        Full Stack Developer & UI/UX Designer
+                    </h2>
+
+                    <p style={{
+                        fontSize: '1.1rem',
+                        color: '#4b5563',
+                        lineHeight: '1.6',
+                        maxWidth: '600px',
+                        margin: '0 auto 40px auto'
+                    }}>
+                        I create beautiful, functional, and user-centered digital experiences.
+                        Passionate about clean code, modern design, and building products that make a difference.
                     </p>
 
                     <div style={{
@@ -91,118 +57,145 @@ function Home() {
                         flexWrap: 'wrap'
                     }}>
                         <button style={{
-                            background: 'linear-gradient(45deg, #ff6b6b, #ee5a24)',
+                            background: '#3b82f6',
                             color: 'white',
                             border: 'none',
                             padding: '15px 30px',
-                            borderRadius: '50px',
-                            fontSize: '1.1rem',
+                            borderRadius: '8px',
+                            fontSize: '1rem',
                             fontWeight: '600',
                             cursor: 'pointer',
-                            transition: 'all 0.3s ease',
-                            boxShadow: '0 8px 25px rgba(255, 107, 107, 0.3)',
-                            transform: 'translateY(0)'
+                            transition: 'all 0.2s ease'
                         }}
-                        onMouseEnter={(e) => {
-                            e.target.style.transform = 'translateY(-3px)';
-                            e.target.style.boxShadow = '0 12px 35px rgba(255, 107, 107, 0.4)';
-                        }}
-                        onMouseLeave={(e) => {
-                            e.target.style.transform = 'translateY(0)';
-                            e.target.style.boxShadow = '0 8px 25px rgba(255, 107, 107, 0.3)';
-                        }}>
-                            Get Started
+                        onMouseEnter={(e) => e.target.style.background = '#2563eb'}
+                        onMouseLeave={(e) => e.target.style.background = '#3b82f6'}
+                        onClick={() => window.open('https://pookeee-app.web.app/', '_blank')}
+                        >
+                            View My Work
                         </button>
-                        
+
                         <button style={{
                             background: 'transparent',
-                            color: 'white',
-                            border: '2px solid rgba(255, 255, 255, 0.3)',
+                            color: '#3b82f6',
+                            border: '2px solid #3b82f6',
                             padding: '15px 30px',
-                            borderRadius: '50px',
-                            fontSize: '1.1rem',
+                            borderRadius: '8px',
+                            fontSize: '1rem',
                             fontWeight: '600',
                             cursor: 'pointer',
-                            transition: 'all 0.3s ease',
-                            backdropFilter: 'blur(10px)'
+                            transition: 'all 0.2s ease'
                         }}
-                        onMouseEnter={(e) => {
-                            e.target.style.background = 'rgba(255, 255, 255, 0.1)';
-                            e.target.style.borderColor = 'rgba(255, 255, 255, 0.5)';
-                        }}
-                        onMouseLeave={(e) => {
-                            e.target.style.background = 'transparent';
-                            e.target.style.borderColor = 'rgba(255, 255, 255, 0.3)';
-                        }}>
-                            Learn More
+                            onMouseEnter={(e) => {
+                                e.target.style.background = '#3b82f6';
+                                e.target.style.color = 'white';
+                            }}
+                            onMouseLeave={(e) => {
+                                {console.log( e.target.style.background)}
+                                e.target.style.background = 'transparent';
+                                e.target.style.color = '#3b82f6';
+                            }}>
+                            Download CV
                         </button>
                     </div>
                 </div>
 
-                {/* Features section */}
+                {/* Skills Section */}
+                <div style={{
+                    background: '#f8fafc',
+                    borderRadius: '12px',
+                    padding: '40px',
+                    marginBottom: '40px'
+                }}>
+                    <h3 style={{
+                        fontSize: '1.5rem',
+                        fontWeight: '600',
+                        color: '#1a1a1a',
+                        marginBottom: '30px'
+                    }}>
+                        What I Do
+                    </h3>
+
+                    <div style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+                        gap: '30px'
+                    }}>
+                        {[
+                            {
+                                icon: '💻',
+                                title: 'Web Development',
+                                desc: 'Building responsive websites and web applications using modern technologies.'
+                            },
+
+                            {
+                                icon: '🎨',
+                                title: 'UI/UX Design',
+                                desc: 'Designing user-friendly interfaces and seamless user experiences.'
+                            }
+                        ].map((skill, index) => (
+                            <div key={index} style={{
+                                textAlign: 'center',
+                                padding: '20px'
+                            }}>
+                                <div style={{
+                                    fontSize: '2.5rem',
+                                    marginBottom: '15px'
+                                }}>
+                                    {skill.icon}
+                                </div>
+                                <h4 style={{
+                                    fontSize: '1.2rem',
+                                    fontWeight: '600',
+                                    color: '#1a1a1a',
+                                    marginBottom: '10px'
+                                }}>
+                                    {skill.title}
+                                </h4>
+                                <p style={{
+                                    color: '#6b7280',
+                                    lineHeight: '1.5'
+                                }}>
+                                    {skill.desc}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                {/* Quick Stats */}
                 <div style={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
                     gap: '30px',
-                    marginTop: '40px'
+                    maxWidth: '600px',
+                    margin: '0 auto'
                 }}>
                     {[
-                        { icon: '⚡', title: 'Lightning Fast', desc: 'Optimized for speed and performance' },
-                        { icon: '🎨', title: 'Beautiful Design', desc: 'Modern UI with stunning visuals' },
-                        { icon: '📱', title: 'Responsive', desc: 'Works perfectly on all devices' },
-                        { icon: '🔒', title: 'Secure', desc: 'Built with security best practices' }
-                    ].map((feature, index) => (
+                        { number: '3+', label: 'Projects Completed' },
+                        { number: '1+', label: 'Years Experience' },
+                        { number: '100%', label: 'Client Satisfaction' }
+                    ].map((stat, index) => (
                         <div key={index} style={{
-                            background: 'rgba(255, 255, 255, 0.08)',
-                            backdropFilter: 'blur(15px)',
-                            borderRadius: '20px',
-                            padding: '30px',
-                            border: '1px solid rgba(255, 255, 255, 0.1)',
-                            textAlign: 'center',
-                            transition: 'all 0.3s ease',
-                            cursor: 'pointer'
-                        }}
-                        onMouseEnter={(e) => {
-                            e.target.style.transform = 'translateY(-8px) scale(1.02)';
-                            e.target.style.background = 'rgba(255, 255, 255, 0.12)';
-                        }}
-                        onMouseLeave={(e) => {
-                            e.target.style.transform = 'translateY(0) scale(1)';
-                            e.target.style.background = 'rgba(255, 255, 255, 0.08)';
+                            textAlign: 'center'
                         }}>
                             <div style={{
-                                fontSize: '3rem',
-                                marginBottom: '15px'
+                                fontSize: '2rem',
+                                fontWeight: '700',
+                                color: '#3b82f6',
+                                marginBottom: '5px'
                             }}>
-                                {feature.icon}
+                                {stat.number}
                             </div>
-                            <h3 style={{
-                                color: '#ffffff',
-                                fontSize: '1.3rem',
-                                fontWeight: '600',
-                                marginBottom: '10px'
+                            <div style={{
+                                color: '#6b7280',
+                                fontSize: '0.9rem'
                             }}>
-                                {feature.title}
-                            </h3>
-                            <p style={{
-                                color: 'rgba(255, 255, 255, 0.8)',
-                                fontSize: '1rem',
-                                lineHeight: '1.5'
-                            }}>
-                                {feature.desc}
-                            </p>
+                                {stat.label}
+                            </div>
                         </div>
                     ))}
                 </div>
             </div>
-
-            {/* CSS for animations */}
-            <style>{`
-                @keyframes float {
-                    0%, 100% { transform: translateY(0px); }
-                    50% { transform: translateY(-20px); }
-                }
-            `}</style>
         </div>
     )
 }

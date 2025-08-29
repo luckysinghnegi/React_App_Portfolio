@@ -1,274 +1,328 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 function About() {
+
   return (
     <div style={{
       minHeight: '100vh',
-      background: 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)',
-      padding: '40px 20px',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center'
+      background: '#ffffff',
+      padding: '60px 20px'
     }}>
-      {/* Hero Section */}
       <div style={{
-        background: 'rgba(255, 255, 255, 0.9)',
-        backdropFilter: 'blur(20px)',
-        borderRadius: '24px',
-        padding: '60px 40px',
-        marginBottom: '40px',
-        maxWidth: '900px',
-        width: '100%',
-        textAlign: 'center',
-        boxShadow: '0 20px 40px rgba(0, 0, 0, 0.1)',
-        border: '1px solid rgba(255, 255, 255, 0.2)',
-        transform: 'translateY(0)',
-        transition: 'transform 0.3s ease',
-        cursor: 'pointer'
-      }}
-      onMouseEnter={(e) => e.target.style.transform = 'translateY(-10px)'}
-      onMouseLeave={(e) => e.target.style.transform = 'translateY(0)'}>
-        
-        <div style={{
-          width: '80px',
-          height: '80px',
-          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-          borderRadius: '50%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontSize: '2rem',
-          margin: '0 auto 30px auto',
-          boxShadow: '0 10px 30px rgba(102, 126, 234, 0.3)'
-        }}>
-          🚀
-        </div>
-
-        <h1 style={{
-          fontSize: 'clamp(2rem, 4vw, 3rem)',
-          fontWeight: '800',
-          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-          WebkitBackgroundClip: 'text',
-          WebkitTextFillColor: 'transparent',
-          backgroundClip: 'text',
-          marginBottom: '20px',
-          letterSpacing: '-0.02em'
-        }}>
-          About Our Team
-        </h1>
-
-        <p style={{
-          fontSize: '1.2rem',
-          color: '#64748b',
-          lineHeight: '1.7',
-          maxWidth: '600px',
-          margin: '0 auto 30px auto'
-        }}>
-          We are a passionate team of developers, designers, and innovators dedicated to creating 
-          exceptional digital experiences that make a difference.
-        </p>
-
-        <div style={{
-          display: 'flex',
-          gap: '20px',
-          justifyContent: 'center',
-          flexWrap: 'wrap'
-        }}>
-          <div style={{
-            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-            color: 'white',
-            padding: '12px 24px',
-            borderRadius: '50px',
-            fontSize: '0.9rem',
-            fontWeight: '600',
-            boxShadow: '0 8px 25px rgba(102, 126, 234, 0.3)'
-          }}>
-            🎯 Mission Driven
-          </div>
-          <div style={{
-            background: 'rgba(102, 126, 234, 0.1)',
-            color: '#667eea',
-            padding: '12px 24px',
-            borderRadius: '50px',
-            fontSize: '0.9rem',
-            fontWeight: '600',
-            border: '1px solid rgba(102, 126, 234, 0.2)'
-          }}>
-            💡 Innovative
-          </div>
-          <div style={{
-            background: 'rgba(102, 126, 234, 0.1)',
-            color: '#667eea',
-            padding: '12px 24px',
-            borderRadius: '50px',
-            fontSize: '0.9rem',
-            fontWeight: '600',
-            border: '1px solid rgba(102, 126, 234, 0.2)'
-          }}>
-            🌟 Quality Focused
-          </div>
-        </div>
-      </div>
-
-      {/* Content Cards */}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-        gap: '30px',
-        maxWidth: '1200px',
-        width: '100%'
+        maxWidth: '1000px',
+        margin: '0 auto'
       }}>
-        {[
-          {
-            icon: '💻',
-            title: 'Development Excellence',
-            description: 'We build fast, responsive, and SEO-friendly websites using React, HTML, CSS, and modern frameworks. Our code is clean, maintainable, and follows industry best practices.',
-            color: '#667eea'
-          },
-          {
-            icon: '🎨',
-            title: 'Design Innovation',
-            description: 'We craft beautiful, user-friendly interfaces that engage and delight users. Our designs are modern, accessible, and optimized for all devices.',
-            color: '#764ba2'
-          },
-          {
-            icon: '☁️',
-            title: 'Cloud Solutions',
-            description: 'We leverage Firebase, AWS, and other cloud services to build scalable, secure applications that grow with your business needs.',
-            color: '#f093fb'
-          },
-          {
-            icon: '📱',
-            title: 'Mobile First',
-            description: 'We create mobile-first experiences that work seamlessly across all devices, from smartphones to desktops.',
-            color: '#4facfe'
-          },
-          {
-            icon: '🔒',
-            title: 'Security Focused',
-            description: 'Security is built into every application we create, ensuring your data and users are always protected.',
-            color: '#43e97b'
-          },
-          {
-            icon: '🚀',
-            title: 'Performance Optimized',
-            description: 'We optimize for speed and performance, ensuring your applications load quickly and run smoothly.',
-            color: '#fa709a'
-          }
-        ].map((card, index) => (
-          <div key={index} style={{
-            background: 'rgba(255, 255, 255, 0.9)',
-            backdropFilter: 'blur(15px)',
-            borderRadius: '20px',
-            padding: '30px',
-            border: '1px solid rgba(255, 255, 255, 0.2)',
-            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.1)',
-            transition: 'all 0.3s ease',
-            cursor: 'pointer',
-            position: 'relative',
-            overflow: 'hidden'
-          }}
-          onMouseEnter={(e) => {
-            e.target.style.transform = 'translateY(-8px) scale(1.02)';
-            e.target.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.15)';
-          }}
-          onMouseLeave={(e) => {
-            e.target.style.transform = 'translateY(0) scale(1)';
-            e.target.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.1)';
+        {/* Header Section */}
+        <div style={{
+          textAlign: 'center',
+          marginBottom: '60px'
+        }}>
+          <h1 style={{
+            fontSize: 'clamp(2rem, 4vw, 3rem)',
+            fontWeight: '700',
+            color: '#1a1a1a',
+            marginBottom: '20px'
           }}>
-            
-            <div style={{
-              fontSize: '3rem',
-              marginBottom: '20px',
-              display: 'block'
+            About Me
+          </h1>
+          <p style={{
+            fontSize: '1.2rem',
+            color: '#6b7280',
+            maxWidth: '600px',
+            margin: '0 auto',
+            lineHeight: '1.6'
+          }}>
+            I'm a passionate frontend developer who loves creating beautiful and functional web experiences
+          </p>
+        </div>
+
+        {/* Main Content */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+          gap: '40px',
+          marginBottom: '60px'
+        }}>
+          {/* About Text */}
+          <div>
+            <h2 style={{
+              fontSize: '1.5rem',
+              fontWeight: '600',
+              color: '#1a1a1a',
+              marginBottom: '20px'
             }}>
-              {card.icon}
-            </div>
-            
-            <h3 style={{
-              color: '#1e293b',
-              fontSize: '1.4rem',
-              fontWeight: '700',
-              marginBottom: '15px',
-              letterSpacing: '-0.01em'
-            }}>
-              {card.title}
-            </h3>
-            
+              My Story
+            </h2>
             <p style={{
-              color: '#64748b',
-              fontSize: '1rem',
-              lineHeight: '1.6',
-              margin: 0
+              color: '#4b5563',
+              lineHeight: '1.7',
+              marginBottom: '20px'
             }}>
-              {card.description}
+              I'm a dedicated frontend developer with a passion for creating user-friendly and visually appealing web applications.
+              I specialize in building responsive websites and interactive user interfaces using modern web technologies.
             </p>
-
-            {/* Gradient overlay on hover */}
-            <div style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              background: `linear-gradient(135deg, ${card.color}20 0%, transparent 100%)`,
-              opacity: 0,
-              transition: 'opacity 0.3s ease',
-              pointerEvents: 'none'
-            }}></div>
+            <p style={{
+              color: '#4b5563',
+              lineHeight: '1.7',
+              marginBottom: '20px'
+            }}>
+              My journey in web development started with HTML, CSS, and JavaScript, and I've since expanded my skills to include
+              React for building dynamic single-page applications. I'm also proficient with Git and GitHub for version control
+              and Firebase for backend services and hosting.
+            </p>
+            <p style={{
+              color: '#4b5563',
+              lineHeight: '1.7'
+            }}>
+              I believe in writing clean, maintainable code and staying up-to-date with the latest frontend technologies and best practices.
+              I'm always excited to learn new things and take on challenging projects that help me grow as a developer.
+            </p>
           </div>
-        ))}
-      </div>
 
-      {/* Call to Action */}
-      <div style={{
-        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-        borderRadius: '20px',
-        padding: '40px',
-        marginTop: '40px',
-        textAlign: 'center',
-        color: 'white',
-        maxWidth: '600px',
-        width: '100%',
-        boxShadow: '0 20px 40px rgba(102, 126, 234, 0.3)'
-      }}>
-        <h2 style={{
-          fontSize: '2rem',
-          fontWeight: '700',
-          marginBottom: '15px'
+          {/* Skills */}
+          <div>
+            <h2 style={{
+              fontSize: '1.5rem',
+              fontWeight: '600',
+              color: '#1a1a1a',
+              marginBottom: '20px'
+            }}>
+              Skills & Technologies
+            </h2>
+
+            <div style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '20px'
+            }}>
+              {[
+                { category: 'Frontend', skills: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'React.js', 'Responsive Design'] },
+                { category: 'Tools & Version Control', skills: ['Git', 'GitHub', 'VS Code', 'Chrome DevTools'] },
+                { category: 'Backend & Services', skills: ['Firebase', 'Firebase Hosting', 'Firebase Auth', 'Firestore'] }
+              ].map((skillGroup, index) => (
+                <div key={index}>
+                  <h3 style={{
+                    fontSize: '1.1rem',
+                    fontWeight: '600',
+                    color: '#374151',
+                    marginBottom: '10px'
+                  }}>
+                    {skillGroup.category}
+                  </h3>
+                  <div style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: '8px'
+                  }}>
+                    {skillGroup.skills.map((skill, skillIndex) => (
+                      <span key={skillIndex} style={{
+                        background: '#f3f4f6',
+                        color: '#374151',
+                        padding: '6px 12px',
+                        borderRadius: '6px',
+                        fontSize: '0.9rem',
+                        fontWeight: '500'
+                      }}>
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Experience Timeline */}
+        <div style={{
+          marginBottom: '60px'
         }}>
-          Ready to Get Started?
-        </h2>
-        <p style={{
-          fontSize: '1.1rem',
-          opacity: 0.9,
-          marginBottom: '30px',
-          lineHeight: '1.6'
+          <h2 style={{
+            fontSize: '1.5rem',
+            fontWeight: '600',
+            color: '#1a1a1a',
+            marginBottom: '30px',
+            textAlign: 'center'
+          }}>
+            Experience
+          </h2>
+
+          <div style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '30px'
+          }}>
+            {[
+              {
+                title: 'Web Developer Intern',
+                company: 'Techlyvers',
+                period: '19th May 2025 - 19th July 2025',
+                description: 'Developed web applications using HTML, CSS, JavaScript, and Firebase. Collaborated with team members, implemented responsive designs, and gained hands-on experience with modern web development practices.'
+              }
+            ].map((job, index) => (
+              <div key={index} style={{
+                display: 'flex',
+                gap: '20px',
+                padding: '20px',
+                background: '#f8fafc',
+                borderRadius: '8px',
+                borderLeft: '4px solid #3b82f6'
+              }}>
+                <div style={{
+                  minWidth: '120px',
+                  textAlign: 'right'
+                }}>
+                  <div style={{
+                    color: '#6b7280',
+                    fontSize: '0.9rem'
+                  }}>
+                    {job.period}
+                  </div>
+                </div>
+                <div style={{
+                  flex: 1
+                }}>
+                  <h3 style={{
+                    fontSize: '1.1rem',
+                    fontWeight: '600',
+                    color: '#1a1a1a',
+                    marginBottom: '5px'
+                  }}>
+                    {job.title}
+                  </h3>
+                  <div style={{
+                    color: '#3b82f6',
+                    fontWeight: '500',
+                    marginBottom: '10px'
+                  }}>
+                    {job.company}
+                  </div>
+                  <p style={{
+                    color: '#4b5563',
+                    lineHeight: '1.6'
+                  }}>
+                    {job.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* What I Do Section */}
+        <div style={{
+          background: '#f8fafc',
+          borderRadius: '12px',
+          padding: '40px',
+          marginBottom: '60px'
         }}>
-          Let's build something amazing together. Get in touch and let's discuss your project.
-        </p>
-        <button style={{
-          background: 'rgba(255, 255, 255, 0.2)',
-          color: 'white',
-          border: '2px solid rgba(255, 255, 255, 0.3)',
-          padding: '15px 30px',
-          borderRadius: '50px',
-          fontSize: '1.1rem',
-          fontWeight: '600',
-          cursor: 'pointer',
-          transition: 'all 0.3s ease',
-          backdropFilter: 'blur(10px)'
-        }}
-        onMouseEnter={(e) => {
-          e.target.style.background = 'rgba(255, 255, 255, 0.3)';
-          e.target.style.transform = 'translateY(-3px)';
-        }}
-        onMouseLeave={(e) => {
-          e.target.style.background = 'rgba(255, 255, 255, 0.2)';
-          e.target.style.transform = 'translateY(0)';
+          <h2 style={{
+            fontSize: '1.5rem',
+            fontWeight: '600',
+            color: '#1a1a1a',
+            marginBottom: '30px',
+            textAlign: 'center'
+          }}>
+            What I Do
+          </h2>
+
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+            gap: '30px'
+          }}>
+            {[
+              {
+                icon: '💻',
+                title: 'Frontend Development',
+                description: 'Building responsive and interactive user interfaces using HTML, CSS, and JavaScript. Creating modern web applications with React.js.'
+              },
+              {
+                icon: '🎨',
+                title: 'UI/UX Design',
+                description: 'Designing user-friendly interfaces with focus on responsive design, accessibility, and modern design principles.'
+              },
+              {
+                icon: '🔧',
+                title: 'Version Control',
+                description: 'Managing code with Git and GitHub, collaborating with teams, and maintaining clean project repositories.'
+              },
+              {
+                icon: '☁️',
+                title: 'Backend Integration',
+                description: 'Integrating Firebase services for authentication, database management, and hosting web applications.'
+              }
+            ].map((service, index) => (
+              <div key={index} style={{
+                textAlign: 'center',
+                padding: '20px'
+              }}>
+                <div style={{
+                  fontSize: '2.5rem',
+                  marginBottom: '15px'
+                }}>
+                  {service.icon}
+                </div>
+                <h3 style={{
+                  fontSize: '1.2rem',
+                  fontWeight: '600',
+                  color: '#1a1a1a',
+                  marginBottom: '10px'
+                }}>
+                  {service.title}
+                </h3>
+                <p style={{
+                  color: '#6b7280',
+                  lineHeight: '1.5'
+                }}>
+                  {service.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Call to Action */}
+        <div style={{
+          textAlign: 'center',
+          background: '#f8fafc',
+          padding: '40px',
+          borderRadius: '12px'
         }}>
-          Contact Us Today
-        </button>
+          <h3 style={{
+            fontSize: '1.3rem',
+            fontWeight: '600',
+            color: '#1a1a1a',
+            marginBottom: '15px'
+          }}>
+            Interested in working together?
+          </h3>
+          <p style={{
+            color: '#6b7280',
+            marginBottom: '25px',
+            lineHeight: '1.6'
+          }}>
+            Let's discuss your project and see how I can help bring your ideas to life with modern frontend technologies.
+          </p>
+          <button style={{
+            background: '#3b82f6',
+            color: 'white',
+            border: 'none',
+            padding: '12px 24px',
+            borderRadius: '6px',
+            fontSize: '1rem',
+            fontWeight: '600',
+            cursor: 'pointer',
+            transition: 'all 0.2s ease'
+          }}
+            onMouseEnter={(e) => e.target.style.background = '#2563eb'}
+            onMouseLeave={(e) => e.target.style.background = '#3b82f6'}
+            onClick={() => navigate('/form')}>
+
+            Get In Touch
+          </button>
+        </div>
       </div>
     </div>
   );
