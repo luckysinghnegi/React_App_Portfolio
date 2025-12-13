@@ -1,16 +1,18 @@
 import { useState } from 'react'
-import Header from './Componets/header/header'
-import Footer from './Componets/footer/Footer'
+import Header from './LayOut/Header'
+// fixed
+import Footer from './LayOut/Footer'
 import { Outlet } from 'react-router-dom'
 import UserContext from './context/UserContext'
+import ScrollToTop from './ScrollToTop'
 
 function App() {
 
   return (
     <>
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: "center", minHeight: '100vh', width: '100%' }}>
+      <div className="flex flex-col items-center min-h-screen w-full">
         <UserContext>
-
+          <ScrollToTop />
           <Header />
           <Outlet />
           <Footer />

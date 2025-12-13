@@ -1,18 +1,17 @@
 // main.jsx
+import './index.css'
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App'
-import Header from './Componets/header/header'
-import Footer from './Componets/footer/Footer'
 import { Route, createBrowserRouter, createRoutesFromElements, RouterProvider, Routes } from 'react-router-dom'
-import Home from './Componets/home/Home'
-import About from './Componets/about/About'
-import Contect from './Componets/contact/Contact'
-import Contact from './Componets/contact/Contact'
-import User from './Componets/user/User'
-import Github from './Componets/github/Github'
-import Login from './Componets/login/Login'
-import Form from './Componets/form/Form'  
+import Home from './LayOut/Home'
+// fixed import
+import About from './Pages/About'
+import Contact from './Pages/Contact'
+import User from './Pages/User'
+import Github from './Pages/Github'
+import Login from './Pages/Login'
+import Form from './Pages/Form'  
 
 
 // they both will do the same thing, but the first one is more readable and maintainable
